@@ -4,7 +4,7 @@
 // Nyckel från Mapillary. Den behövs för platser utanför Frankrike, till exempel Köping.
 // Så här får du en: se README.md, avsnittet "Skaffa Mapillary-nyckel".
 // Klistra in nyckeln mellan citattecknen. Den börjar med "MLY|".
-window.MAPILLARY_NYCKEL = '';
+window.MAPILLARY_NYCKEL = 'MLY|40981098594837584|b3c3e4a693a0a8a6ae5e16e26964fa73';
 
 // Platserna som visas som knappar på startsidan.
 // lat och lon är koordinater. Du hittar dem genom att högerklicka på en plats
