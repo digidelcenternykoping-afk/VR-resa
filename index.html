@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://api.panoramax.xyz https://graph.mapillary.com https://nominatim.openstreetmap.org; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin">
+  <title>Resor i VR – Digidelcenter</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="lib/aframe-v1.8.0.min.js"></script>
+  <script src="komponenter.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Resor i VR</h1>
+    <p>Välj en plats. Titta dig omkring genom att vrida på huvudet. Tryck på <strong>Framåt</strong> för att gå vidare längs gatan.</p>
+  </header>
+
+  <main>
+    <section aria-label="Platser">
+      <div id="platser" class="platser"></div>
+      <form id="sok" class="sok" role="search">
+        <label for="sokord">Eller skriv en ort eller sevärdhet:</label>
+        <input id="sokord" type="text" autocomplete="off" placeholder="Till exempel Venedig">
+        <button type="submit">Sök</button>
+      </form>
+      <p id="nyckelinfo" class="info" hidden>Just nu fungerar bara platser i Frankrike. Lägg in en Mapillary-nyckel för att se resten av världen.</p>
+    </section>
+
+    <section aria-label="Bild" class="visning">
+      <div class="scenruta">
+        <a-scene embedded
+                 xr-mode-ui="enabled: false"
+                 loading-screen="enabled: false"
+                 device-orientation-permission-ui="enabled: false"
+                 renderer="antialias: true">
+          <a-sky id="himmel" color="#20303f" rotation="0 -90 0" radius="500"></a-sky>
+
+          <a-entity id="kamera" camera look-controls="reverseMouseDrag: true" position="0 1.4 0">
+            <a-entity id="sikte" visible="false" position="0 0 -1"
+                      geometry="primitive: ring; radiusInner: 0.012; radiusOuter: 0.02"
+                      material="color: #ffffff; shader: flat"
+                      cursor="fuse: true; fuseTimeout: 1800"
+                      raycaster="objects: .knapp; far: 5; enabled: false"
+                      animation__fusing="property: scale; startEvents: fusing; easing: linear; from: 1 1 1; to: 0.3 0.3 0.3; dur: 1800"
+                      animation__lamna="property: scale; startEvents: mouseleave; easing: linear; to: 1 1 1; dur: 150"></a-entity>
+          </a-entity>
+
+          <a-entity laser-controls="hand: right; model: false" raycaster="objects: .knapp; far: 5; lineColor: #ffd400; lineOpacity: 0.8"></a-entity>
+          <a-entity laser-controls="hand: left; model: false" raycaster="objects: .knapp; far: 5; lineColor: #ffd400; lineOpacity: 0.8"></a-entity>
+
+          <a-entity id="vrpanel" folj-blick visible="false">
+            <a-entity position="0 -0.45 -1.2" rotation="-25 0 0">
+              <a-plane id="vr-info"    width="1.1" height="0.118" position="0 0.24 0"     material="shader: flat; transparent: true"></a-plane>
+              <a-plane id="vr-bak"     class="knapp" width="0.5" height="0.156" position="-0.28 0.06 0" material="shader: flat; transparent: true"></a-plane>
+              <a-plane id="vr-fram"    class="knapp" width="0.5" height="0.156" position="0.28 0.06 0"  material="shader: flat; transparent: true"></a-plane>
+              <a-plane id="vr-plats"   class="knapp" width="0.5" height="0.156" position="-0.28 -0.13 0" material="shader: flat; transparent: true"></a-plane>
+              <a-plane id="vr-avsluta" class="knapp" width="0.5" height="0.156" position="0.28 -0.13 0"  material="shader: flat; transparent: true"></a-plane>
+              <a-plane id="vr-kalla"   width="1.1" height="0.118" position="0 -0.31 0"   material="shader: flat; transparent: true"></a-plane>
+            </a-entity>
+          </a-entity>
+        </a-scene>
+      </div>
+
+      <p id="status" class="status" role="status" aria-live="polite">Välj en plats ovanför.</p>
+      <div class="styrning">
+        <button id="bak" type="button" disabled>◀ Bakåt</button>
+        <button id="fram" type="button" disabled>Framåt ▶</button>
+        <button id="vr" type="button" class="vrknapp">Gå in i VR-läge</button>
+      </div>
+      <p id="kalla" class="kalla"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Digidelcenter, Nyköpings stadsbibliotek. Sidan sparar inga kakor och inga uppgifter om dig.
+      Bilderna kommer från <a href="https://panoramax.fr" target="_blank" rel="noopener noreferrer">Panoramax</a> och
+      <a href="https://www.mapillary.com" target="_blank" rel="noopener noreferrer">Mapillary</a>.
+      Platssök: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>.</p>
+  </footer>
+
+  <script src="platser.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# Dependabot för VR-resor.
+# Sidan har inga paket att uppdatera (A-Frame ligger som kopia i lib/).
+# Den här inställningen håller koll på GitHub Actions om sådana läggs till senare.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
