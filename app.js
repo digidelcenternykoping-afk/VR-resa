@@ -86,7 +86,7 @@
       function prova(i) {
         if (i >= radier.length) { return Promise.resolve(null); }
         var r = radier[i];
-        var url = PANORAMAX + '/search?limit=200&bbox=' +
+        var url = PANORAMAX + '/search?limit=20&filter=' + encodeURIComponent('"field_of_view"=360') + '&bbox=' +
           [lon - r, lat - r, lon + r, lat + r].map(function (v) { return v.toFixed(5); }).join(',');
         return hamtaJson(url).then(function (svar) {
           var hit = (svar.features || []).filter(self.ar360)[0];
