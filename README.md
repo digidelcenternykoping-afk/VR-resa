@@ -46,7 +46,7 @@ WebXR (VR-läget) kräver en adress som börjar med `https://`. GitHub Pages ger
 1. Repot måste vara **publikt** för att GitHub Pages ska vara gratis: **Settings → General → Danger Zone → Change visibility**.
    Det finns inga hemligheter eller personuppgifter i koden.
 2. Gå till **Settings → Pages**. Under **Build and deployment** väljer du **Deploy from a branch**, grenen **main** och mappen **/ (root)**. Tryck **Save**.
-3. Efter en minut eller två visas adressen överst på samma sida, ungefär `https://digidelcenternykoping-afk.github.io/vr-resor/`.
+3. Efter en minut eller två visas adressen överst på samma sida, `https://digidelcenternykoping-afk.github.io/VR-resa/`.
 4. Öppna adressen i Quest-webbläsaren och lägg till den som bokmärke.
 
 ## Ändra platserna
