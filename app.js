@@ -7,7 +7,6 @@
 
   var PANORAMAX = 'https://api.panoramax.xyz/api';
   var MAPILLARY = 'https://graph.mapillary.com';
-  var NOMINATIM = 'https://nominatim.openstreetmap.org/search';
   var MLY_FALT = 'id,thumb_2048_url,thumb_original_url,computed_compass_angle,sequence,creator,captured_at,geometry';
 
   // ---------- Hjälpfunktioner ----------
@@ -316,21 +315,6 @@
     besok((nu.platsIndex + 1) % antal);
   }
 
-  function sokPlats(ev) {
-    ev.preventDefault();
-    var q = $('sokord').value.trim();
-    if (!q || nu.upptagen) { return; }
-    status('Söker efter ' + q + '…');
-    var url = NOMINATIM + '?format=jsonv2&limit=1&accept-language=sv&q=' + encodeURIComponent(q);
-    hamtaJson(url).then(function (svar) {
-      var hit = svar && svar[0];
-      if (!hit) { status('Hittade ingen plats som heter ' + q + '.', true); return; }
-      besok(-1, { namn: q, lat: parseFloat(hit.lat), lon: parseFloat(hit.lon) });
-    }).catch(function () {
-      status('Sökningen fungerade inte just nu. Försök igen om en stund.', true);
-    });
-  }
-
   // ---------- Knappar inne i VR ----------
 
   function ritaText(el, rader, opt) {
@@ -411,7 +395,14 @@
     $('fram').addEventListener('click', function () { ga(1); });
     $('bak').addEventListener('click', function () { ga(-1); });
     $('vr').addEventListener('click', function () { scen.enterVR(); });
-    $('sok').addEventListener('submit', sokPlats);
+    // En plats som skickats hit från söksidan (sok.html), i adressens #-del.
+    // #-delen skickas aldrig till servern.
+    var h = new URLSearchParams(window.location.hash.slice(1));
+    var lat = parseFloat(h.get('lat')), lon = parseFloat(h.get('lon'));
+    if (isFinite(lat) && isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180) {
+      besok(-1, { namn: (h.get('namn') || 'Platsen du sökte').slice(0, 80), lat: lat, lon: lon });
+      history.replaceState(null, '', window.location.pathname);
+    }
 
     ritaText($('vr-plats'), ['Nästa plats']);
     ritaText($('vr-avsluta'), ['Avsluta VR'], { bakgrund: '#7a1f1f' });

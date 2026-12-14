@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://api.panoramax.xyz https://graph.mapillary.com https://nominatim.openstreetmap.org; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://api.panoramax.xyz https://graph.mapillary.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin">
   <title>Resor i VR – Digidelcenter</title>
   <link rel="stylesheet" href="style.css">
@@ -20,11 +20,7 @@
   <main>
     <section aria-label="Platser">
       <div id="platser" class="platser"></div>
-      <form id="sok" class="sok" role="search">
-        <label for="sokord">Eller skriv en ort eller sevärdhet:</label>
-        <input id="sokord" type="text" autocomplete="off" placeholder="Till exempel Venedig">
-        <button type="submit">Sök</button>
-      </form>
+      <p class="sok"><a class="sokknapp" href="sok.html">🔍 Sök efter en annan ort eller sevärdhet</a></p>
       <p id="nyckelinfo" class="info" hidden>Just nu fungerar bara platser i Frankrike. Lägg in en Mapillary-nyckel för att se resten av världen.</p>
     </section>
 

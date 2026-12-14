@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://nominatim.openstreetmap.org; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin">
+  <title>Sök plats – Resor i VR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p><a href="./">◀ Tillbaka till Resor i VR</a></p>
+    <h1>Sök efter en plats</h1>
+  </header>
+  <main>
+    <form id="sok" class="sok" role="search">
+      <label for="sokord">Skriv en ort eller sevärdhet:</label>
+      <input id="sokord" type="search" autocomplete="off" enterkeyhint="search" placeholder="Till exempel Venedig">
+      <button type="submit">Sök</button>
+    </form>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <p class="info">Skriv orter och sevärdheter, inte hemadresser. Det du skriver skickas till OpenStreetMap för att hitta platsen.</p>
+  </main>
+  <script src="sok.js"></script>
+</body>
+</html>
